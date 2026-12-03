@@ -1,5 +1,7 @@
 # postia-php
 
+[![Official Postia SDK](https://img.shields.io/badge/Postia-Official%20SDK-000000?style=flat-square)](https://developers.postia.app/)
+
 Official PHP SDK for the [Postia API](https://pub.postia.app). Lightweight and dependency-free beyond PHP's standard `ext-curl` and `ext-json` extensions.
 
 Requires **PHP 8.1+**.

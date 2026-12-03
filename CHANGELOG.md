@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-12-03
+
+### Added
+
+- Initial release of the official Postia PHP SDK (`postia/postia-php`) using PHP's standard `ext-curl` and `ext-json` extensions.
+- Full coverage of all 22 Postia OpenAPI 3.1 endpoints:
+  - **Account & Channels**: `getMe`, `listChannels`
+  - **Posts**: `listPosts`, `createPost`, `getPost`, `updatePost`, `deletePost`, `publishPost`, `schedulePost`
+  - **Media**: `startUpload`, `completeUpload`, `addMediaFromUrl`
+  - **Analytics**: `getAnalytics`
+  - **Webhooks**: `listWebhooks`, `createWebhook`, `getWebhook`, `updateWebhook`, `deleteWebhook`, `rotateWebhookSecret`, `testWebhook`, `listWebhookDeliveries`, `redeliverWebhook`
+- Bearer token authentication in `Postia\Client` with configurable `baseUrl` and `timeoutSeconds`, plus response header/metadata inspection (`getLastResponseHeaders`, `getLastResponseMeta`).
+- `Idempotency-Key` support on all mutating `POST` and `PATCH` methods via the optional `$idempotencyKey` parameter.
+- Explicit `null` preservation for nullable fields in `updatePost()`.
+- RFC 9457 `application/problem+json` error handling via `Postia\PostiaException` (`getStatus()`, `getErrorCode()`, `getProblemType()`, `getTitle()`, `getDetail()`, `getRequestId()`, `getErrors()`, `getRetryAfter()`).
+- HMAC-SHA256 webhook signature verification via `Client::verifyWebhookSignature()` with configurable timestamp tolerance.
