@@ -14,7 +14,7 @@ final class Client
 {
     public const DEFAULT_BASE_URL = 'https://pub.postia.app';
     public const DEFAULT_TIMEOUT_SECONDS = 30;
-    public const DEFAULT_USER_AGENT = 'postia-php/1.0.0';
+    public const DEFAULT_USER_AGENT = 'postia-php/1.1.0';
     public const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
     private string $apiKey;
@@ -220,12 +220,26 @@ final class Client
     /**
      * Operation: getAnalytics (GET /v1/analytics)
      *
-     * @param array{days?: int, channel_id?: string} $params
+     * Filter by period (`from`/`to`: ISO 8601 string or DateTimeInterface;
+     * `from` overrides `days`), by network and by channel. Arrays are sent
+     * comma-separated.
+     *
+     * @param array{days?: int, channel_id?: string|list<string>, network?: string|list<string>, from?: string|\DateTimeInterface, to?: string|\DateTimeInterface} $params
      * @return array<string, mixed>
      */
     public function getAnalytics(array $params = []): array
     {
-        $query = $this->filterQueryParams($params, ['days', 'channel_id']);
+        foreach (['channel_id', 'network'] as $k) {
+            if (isset($params[$k]) && is_array($params[$k])) {
+                $params[$k] = implode(',', $params[$k]);
+            }
+        }
+        foreach (['from', 'to'] as $k) {
+            if (isset($params[$k]) && $params[$k] instanceof \DateTimeInterface) {
+                $params[$k] = $params[$k]->format(\DateTimeInterface::ATOM);
+            }
+        }
+        $query = $this->filterQueryParams($params, ['days', 'channel_id', 'network', 'from', 'to']);
         return $this->request('GET', '/v1/analytics', $query);
     }
 
