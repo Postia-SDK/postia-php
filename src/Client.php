@@ -14,7 +14,7 @@ final class Client
 {
     public const DEFAULT_BASE_URL = 'https://pub.postia.app';
     public const DEFAULT_TIMEOUT_SECONDS = 30;
-    public const DEFAULT_USER_AGENT = 'postia-php/1.1.0';
+    public const DEFAULT_USER_AGENT = 'postia-php/1.2.0';
     public const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
 
     private string $apiKey;
@@ -223,6 +223,9 @@ final class Client
      * Filter by period (`from`/`to`: ISO 8601 string or DateTimeInterface;
      * `from` overrides `days`), by network and by channel. Arrays are sent
      * comma-separated.
+     *
+     * Returns `publishing`, `audience` and `posts`: views, reach, likes, comments,
+     * shares, saves and clicks, null when the network does not give a number.
      *
      * @param array{days?: int, channel_id?: string|list<string>, network?: string|list<string>, from?: string|\DateTimeInterface, to?: string|\DateTimeInterface} $params
      * @return array<string, mixed>
